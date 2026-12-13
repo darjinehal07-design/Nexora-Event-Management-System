@@ -1,0 +1,19 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Django
+backend/.env
+backend/db.sqlite3
+backend/media/
+backend/staticfiles/
+# Node
+node_modules/
+frontend/dist/
+frontend/.env
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+backend/test_db.sqlite3

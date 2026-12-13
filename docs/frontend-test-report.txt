@@ -1,0 +1,58 @@
+
+ RUN  v5.1.2 /home/claude/nexora-events/frontend
+
+ ✓ src/pages/pages.smoke.test.jsx > Home shows hero, featured events and statistics 264ms
+ ✓ src/pages/pages.smoke.test.jsx > Home hero shows the "next unforgettable night" card with a seats-left box 100ms
+ ✓ src/pages/pages.smoke.test.jsx > Events page lists events from the API and sends the upcoming filter 90ms
+ ✓ src/pages/pages.smoke.test.jsx > Events page shows an empty state when nothing matches 48ms
+ ✓ src/pages/pages.smoke.test.jsx > EventDetails booking rules > logged-in user can change tickets and sees the total 159ms
+ ✓ src/pages/pages.smoke.test.jsx > EventDetails booking rules > booking shows the "Your booking is confirmed" pop-up, and it stays until closed 6384ms
+ ✓ src/pages/pages.smoke.test.jsx > EventDetails booking rules > booking is disabled when logged out 16ms
+ ✓ src/pages/pages.smoke.test.jsx > EventDetails booking rules > booking is disabled when sold out or started 13ms
+ ✓ src/pages/pages.smoke.test.jsx > EventDetails booking rules > booking is disabled once the event has started 35ms
+ ✓ src/pages/pages.smoke.test.jsx > MyBookings shows bookings, status and a cancel button only when allowed 120ms
+ ✓ src/pages/pages.smoke.test.jsx > AdminDashboard shows statistics and the event table 129ms
+ ✓ src/pages/pages.smoke.test.jsx > About and Contact pages render 30ms
+ ✓ src/pages/pages.smoke.test.jsx > Admin bookings show who paid what, with totals that ignore cancelled bookings 80ms
+ ✓ src/pages/navigation.test.jsx > clicking the event title opens the event details page 693ms
+ ✓ src/pages/navigation.test.jsx > clicking anywhere on the card (the poster area) opens the event details page 448ms
+ ✓ src/pages/navigation.test.jsx > the View Details button still opens the details page (only once) 500ms
+ ✓ src/pages/forms.test.jsx > Login page > shows validation errors when empty 143ms
+ ✓ src/pages/forms.test.jsx > Login page > step 1 sends the password and the chosen channel, then asks for the code 211ms
+ ✓ src/pages/forms.test.jsx > Login page > step 2 verifies the 6-digit code 322ms
+ ✓ src/pages/forms.test.jsx > Login page > a short code is rejected before calling the server, a wrong code shows the server message 229ms
+ ✓ src/pages/forms.test.jsx > Login page > shows a clear demo-mode notice when the code was only printed in the backend terminal 180ms
+ ✓ src/pages/forms.test.jsx > Login page > no demo notice when the email was really sent 129ms
+ ✓ src/pages/forms.test.jsx > Login page > resend is locked during the countdown 140ms
+ ✓ src/pages/forms.test.jsx > Login page > goes straight in when the server has OTP switched off 141ms
+ ✓ src/pages/forms.test.jsx > Login page > password visibility toggle works 21ms
+ ✓ src/pages/forms.test.jsx > Register validation > accepts valid data 1ms
+ ✓ src/pages/forms.test.jsx > Register validation > rejects mismatch, short and numeric passwords and bad email 0ms
+ ✓ src/pages/forms.test.jsx > Register validation > page blocks submit on invalid form 28ms
+ ✓ src/pages/forms.test.jsx > Event form validation > valid 0ms
+ ✓ src/pages/forms.test.jsx > Event form validation > invalid seats and price 0ms
+ ✓ src/components/components.test.jsx > EventCard > shows the key event details 115ms
+ ✓ src/components/components.test.jsx > EventCard > shows sold out and disables booking 14ms
+ ✓ src/components/components.test.jsx > EventCard click-through > the event title is a link and clicking it opens the details page 43ms
+ ✓ src/components/components.test.jsx > EventCard click-through > sold out events still open the details page, only booking is disabled 10ms
+ ✓ src/components/components.test.jsx > ConfirmDialog > calls onConfirm and onCancel 74ms
+ ✓ src/components/components.test.jsx > ConfirmDialog > renders nothing when closed 10ms
+ ✓ src/components/components.test.jsx > Pagination > changes page and disables edges 18ms
+ ✓ src/components/components.test.jsx > AnimatedBackground is decorative and cannot block clicks 28ms
+ ✓ src/routes/ProtectedRoute.test.jsx > ProtectedRoute > sends logged-out visitors to /login 29ms
+ ✓ src/routes/ProtectedRoute.test.jsx > ProtectedRoute > lets logged-in users in 4ms
+ ✓ src/routes/ProtectedRoute.test.jsx > ProtectedRoute > blocks non-admins from admin pages 5ms
+ ✓ src/routes/ProtectedRoute.test.jsx > ProtectedRoute > lets admins into admin pages 3ms
+ ✓ src/utils/format.test.js > format helpers > formatCurrency uses rupees 13ms
+ ✓ src/utils/format.test.js > format helpers > formatDate and formatTime are readable 5ms
+ ✓ src/utils/format.test.js > format helpers > getErrorMessage reads DRF detail, field errors and network errors 1ms
+ ✓ src/utils/format.test.js > format helpers > getFieldErrors maps first message per field 1ms
+
+ Test Files  6 passed (6)
+      Tests  46 passed (46)
+   Start at  10:32:57
+   Duration  18.06s (tests 64%, environment 19%, import 11%, setup 5%, worker 1%, transform 1%)
+
+    Isolate  6 workers spawned · ~647ms startup each (spawn + environment, per file)
+             at least ~3.23s faster with isolate: false — reuses workers across files instead of one per file
+

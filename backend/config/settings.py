@@ -6,6 +6,7 @@ import os
 from datetime import timedelta
 from pathlib import Path
 
+import dj_database_url
 from dotenv import load_dotenv
 
 from config.mail import choose_email_backend, clean_app_password
@@ -23,6 +24,15 @@ def env_bool(name, default=False):
 SECRET_KEY = os.environ["SECRET_KEY"]
 DEBUG = env_bool("DEBUG", False)
 ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h.strip()]
+
+# Live-server settings. PRODUCTION=True is set on Render only, never on your own computer.
+PRODUCTION = env_bool("PRODUCTION", False)
+if PRODUCTION:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")   # makes poster links https://
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
 
 # --- Applications ------------------------------------------------------------
 INSTALLED_APPS = [
@@ -47,6 +57,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",  # serves the admin page's CSS/JS on the live server
     "corsheaders.middleware.CorsMiddleware",  # must be above CommonMiddleware
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -78,7 +89,10 @@ ASGI_APPLICATION = "config.asgi.application"
 
 # --- Database ----------------------------------------------------------------
 # SQLite by default; set DB_ENGINE=postgres and the DB_* variables to switch.
-if os.getenv("DB_ENGINE", "sqlite") == "postgres":
+if os.getenv("DATABASE_URL"):
+    # On Render: one address that holds the Postgres details.
+    DATABASES = {"default": dj_database_url.parse(os.environ["DATABASE_URL"], conn_max_age=600)}
+elif os.getenv("DB_ENGINE", "sqlite") == "postgres":
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",

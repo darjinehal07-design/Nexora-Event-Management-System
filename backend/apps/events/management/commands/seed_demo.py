@@ -81,18 +81,27 @@ def make_poster(name, category, seed):
 class Command(BaseCommand):
     help = "Create demo users and events (safe to run more than once)."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--events-only", action="store_true",
+                            help="Only create events, no demo logins. Use this on the live site.")
+
     def handle(self, *args, **options):
+        if not options["events_only"]:
+            self.create_demo_users()
+        self.create_events()
+
+    def create_demo_users(self):
         if not User.objects.filter(username="admin").exists():
             User.objects.create_superuser("admin", "admin@nexora.local", "Admin@12345", full_name="Nexora Admin")
             self.stdout.write("Admin user created  ->  login: admin / Admin@12345")
         if not User.objects.filter(username="demo").exists():
             User.objects.create_user("demo", "demo@nexora.local", "Demo@12345", full_name="Demo User")
             self.stdout.write("Demo user created   ->  login: demo / Demo@12345")
-
-        # Give the demo accounts a phone number so the "code by SMS" login can be tried (prints in the terminal).
+        # Give the demo accounts a phone number so the "code by SMS" login can be tried.
         User.objects.filter(username="admin", phone="").update(phone="+919999900001")
         User.objects.filter(username="demo", phone="").update(phone="+919999900002")
 
+    def create_events(self):
         today = timezone.localdate()
         created = 0
         for i, (code, name, cat, venue, days, hour, price, seats, desc) in enumerate(DEMO_EVENTS):
@@ -104,7 +113,9 @@ class Command(BaseCommand):
                     ticket_price=Decimal(price), total_seats=seats, available_seats=seats,
                 ),
             )
-            if was_new:
+            # Draw the poster for new events, and again if the file was lost (Render wipes the disk on restart).
+            if was_new or not event.poster or not event.poster.storage.exists(event.poster.name):
                 event.poster.save(f"{code.lower()}.jpg", ContentFile(make_poster(name, cat, i)), save=True)
+            if was_new:
                 created += 1
         self.stdout.write(self.style.SUCCESS(f"Done. {created} new events created."))
